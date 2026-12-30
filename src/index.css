@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Poppins", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --c-canvas: #F4F6F8;
+  --c-surface: #FFFFFF;
+  --c-border: #E2E8F0;
+  --c-navy: #0A2540;
+  --c-muted: #425466;
+  --c-accent: #635BFF;
+  --c-accent-hover: #5248E6;
+}
+
+@layer base {
+  html {
+    background-color: var(--c-canvas);
+    color: var(--c-navy);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #F4F6F8;
+    min-height: 100vh;
+    color: var(--c-navy);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.site-gradient-bg {
+  background: transparent;
+}
+
+/* Clean, refined Stripe/Linear cool Linear Gradient background */
+.stripe-mesh-bg {
+  background: linear-gradient(
+    145deg,
+    #F8FAFC 0%,
+    #F1F5FF 42%,
+    #E6ECFF 76%,
+    #EEF6FF 100%
+  );
+}
+
+/* Crisp full-page seamless hexagonal honeycomb grid with subtle faceted depth */
+.geometry-gradient-layer {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='110.851' viewBox='0 0 64 110.851'%3E%3Cpath d='M32 0L64 18.475V55.425L32 73.901L0 55.425V18.475ZM32 73.901V110.851' fill='none' stroke='%23635BFF' stroke-opacity='0.15' stroke-width='0.9'/%3E%3Ccircle cx='32' cy='0' r='1.3' fill='%23635BFF' fill-opacity='0.24'/%3E%3Ccircle cx='32' cy='110.851' r='1.3' fill='%23635BFF' fill-opacity='0.24'/%3E%3Ccircle cx='32' cy='73.901' r='1.3' fill='%230A2540' fill-opacity='0.18'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='221.702' viewBox='0 0 128 221.702'%3E%3Cpath d='M32 0L64 18.475V55.425L32 73.901L0 55.425V18.475Z' fill='%23635BFF' fill-opacity='0.055'/%3E%3Cpath d='M96 0L128 18.475V55.425L96 73.901L64 55.425V18.475Z' fill='%230A2540' fill-opacity='0.025'/%3E%3Cpath d='M64 55.425L96 73.901V110.851L64 129.326L32 110.851V73.901Z' fill='%23FFFFFF' fill-opacity='0.42'/%3E%3Cpath d='M32 110.851L64 129.326V166.277L32 184.752L0 166.277V129.326Z' fill='%23FFFFFF' fill-opacity='0.26'/%3E%3Cpath d='M96 110.851L128 129.326V166.277L96 184.752L64 166.277V129.326Z' fill='%2338BDF8' fill-opacity='0.055'/%3E%3C/svg%3E");
+  background-size: 64px 110.851px, 128px 221.702px;
+  background-position: 0 0, 0 0;
+  background-repeat: repeat;
+}
+
+.gradient {
+  background: linear-gradient(135deg, #635BFF 0%, #0A2540 120%);
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, #0A2540 0%, #635BFF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-bright {
+  background: linear-gradient(105deg, #0A2540 10%, #635BFF 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.stripe-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 2px 6px rgba(10, 37, 64, 0.04);
+}
+
+.stripe-btn {
+  background-color: #635BFF;
+  color: #FFFFFF;
+  transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.stripe-btn:hover {
+  background-color: #5248E6;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -6px rgba(99, 91, 255, 0.45);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F4F6F8;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#635BFF, #0A2540);
+  border-radius: 9999px;
+}
+
+@keyframes caret-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.animate-caret {
+  animation: caret-blink 0.85s step-end infinite;
+}
+
+@keyframes skill-scroll-rtl {
+  0% { transform: translate3d(0%, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+.animate-skills-rtl {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: skill-scroll-rtl 20s linear infinite;
+}
+.animate-skills-rtl:hover {
+  animation-play-state: paused;
+}
+.skills-marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+.animate-float-y {
+  animation: float-y 5.5s ease-in-out infinite;
+}
